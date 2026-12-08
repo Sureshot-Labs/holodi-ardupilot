@@ -1,0 +1,24 @@
+# Stress test, item 4: telemetry at the rates a ground station is set up for.
+# serial0: every stream at 10 Hz, and the ground station's request for 4 Hz
+# ignored (MAVx_OPTIONS bit 2, NOSTREAMOVERRIDE), so these rates stand.
+MAV1_OPTIONS 4
+MAV1_RAW_SENS 10
+MAV1_EXT_STAT 10
+MAV1_RC_CHAN 10
+MAV1_RAW_CTRL 10
+MAV1_POSITION 10
+MAV1_EXTRA1 10
+MAV1_EXTRA2 10
+MAV1_EXTRA3 10
+# serial1: a second link, a telemetry radio at 57600 baud with the same
+# streams; ArduPilot slows them down to what the link carries.
+SERIAL1_PROTOCOL 2
+SERIAL1_BAUD 57
+MAV2_RAW_SENS 10
+MAV2_EXT_STAT 10
+MAV2_RC_CHAN 10
+MAV2_RAW_CTRL 10
+MAV2_POSITION 10
+MAV2_EXTRA1 10
+MAV2_EXTRA2 10
+MAV2_EXTRA3 10

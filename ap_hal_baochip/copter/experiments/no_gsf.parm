@@ -1,0 +1,3 @@
+# The GSF yaw estimator (five small EKFs beside EKF3) does not run.
+EK3_GSF_RUN_MASK 0
+EK3_GSF_USE_MASK 0

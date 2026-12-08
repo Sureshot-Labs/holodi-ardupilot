@@ -1,0 +1,82 @@
+/*
+ * Linker script of a benchmark blob, run through the C preprocessor with
+ *   CODE_ORIGIN, DATA_ORIGIN  where code+constants and variables live
+ *   TWIN                      also link the QEMU host stub at 0x80000000
+ *   RAM_CODE                  input file patterns whose code runs from RAM: it
+ *                             is linked into .data, so the start-up code that
+ *                             copies .data to RAM copies it too
+ * Code and data lengths are fixed so the Dabao image layout (xous/) and
+ * this script agree.
+ */
+OUTPUT_ARCH(riscv)
+ENTRY(BLOB_ENTRY_SYMBOL)
+
+MEMORY
+{
+#ifdef TWIN
+    STUB (rwx) : ORIGIN = 0x80000000, LENGTH = 128K
+#endif
+    CODE (rx) : ORIGIN = CODE_ORIGIN, LENGTH = CODE_LENGTH
+    DATA (rw) : ORIGIN = DATA_ORIGIN, LENGTH = DATA_LENGTH
+}
+
+SECTIONS
+{
+#ifdef TWIN
+    .twin : {
+        KEEP(*(.twin.start))
+        *(.twin .twin.*)
+        . = ALIGN(16);
+        . += 64K;
+        __twin_stack_top = .;
+    } > STUB
+#endif
+
+    .text : {
+        __blob_start = .;
+        KEEP(*(.blob_header))
+        KEEP(*(.blob_name))
+#ifdef RAM_CODE
+        EXCLUDE_FILE(RAM_CODE) *(.text .text.*)
+#else
+        *(.text .text.*)
+#endif
+    } > CODE
+
+    .rodata : ALIGN(8) {
+        *(.rodata .rodata.* .srodata .srodata.*)
+    } > CODE
+
+    .init_array : ALIGN(4) {
+        PROVIDE_HIDDEN(__init_array_start = .);
+        KEEP(*(SORT(.init_array.*)))
+        KEEP(*(.init_array))
+        PROVIDE_HIDDEN(__init_array_end = .);
+    } > CODE
+
+    .data : ALIGN(8) {
+        __data_start = .;
+#ifdef RAM_CODE
+        *(.text .text.*)
+        . = ALIGN(8);
+#endif
+        *(.data .data.*)
+        PROVIDE(__global_pointer$ = . + 0x800);
+        *(.sdata .sdata.*)
+        . = ALIGN(4);
+        __data_end = .;
+    } > DATA AT > CODE
+    __data_lma = LOADADDR(.data);
+    __blob_load_size = LOADADDR(.data) + SIZEOF(.data) - __blob_start;
+
+    .bss (NOLOAD) : ALIGN(8) {
+        __bss_start = .;
+        *(.sbss .sbss.* .bss .bss.* COMMON)
+        . = ALIGN(8);
+        __bss_end = .;
+    } > DATA
+
+    /* The rest of the data region is the heap of blobs that use malloc. */
+    __heap_start = __bss_end;
+    __heap_end = ORIGIN(DATA) + LENGTH(DATA);
+}

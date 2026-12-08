@@ -1,0 +1,5 @@
+# For a `-fastrate` case: main loop at 200 Hz, the rate thread fixed at the
+# gyro rate. The combination ArduPilot's board header names for STM32F405
+# (AP_HAL/board/chibios.h: SCHED_LOOP_RATE 200 with a 1 kHz rate thread).
+SCHED_LOOP_RATE 200
+FSTRATE_ENABLE 3

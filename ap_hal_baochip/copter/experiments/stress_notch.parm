@@ -1,0 +1,14 @@
+# Stress test, item 2: the throttle-based harmonic notch of a typical quad
+# (ArduPilot's tuning guide): 80 Hz at hover throttle, 40 Hz wide, the first
+# two harmonics, as a double notch, on every IMU (not only the primary). With
+# two IMUs that is 2 harmonics x 2 notches x 2 IMUs = 8 notch filters per
+# gyro sample, in the timer thread at 1 kHz.
+INS_HNTCH_ENABLE 1
+INS_HNTCH_MODE 1
+INS_HNTCH_FREQ 80
+INS_HNTCH_BW 40
+INS_HNTCH_ATT 40
+INS_HNTCH_REF 0.35
+INS_HNTCH_HMNCS 3
+# 1 double notch + 8 on all IMUs
+INS_HNTCH_OPTS 9

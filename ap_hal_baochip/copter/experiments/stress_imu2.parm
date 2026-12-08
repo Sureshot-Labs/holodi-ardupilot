@@ -1,0 +1,11 @@
+# Stress test, item 1: a second IMU and an EKF3 core on each (ArduPilot's
+# default mask; defaults.parm sets 1 for the one-IMU cases). The simulated
+# board gets its second IMU when this mask asks for it (SimSensors.cpp).
+# EK3_GSF_RUN_MASK (3 by default) then runs a GSF yaw estimator in each core;
+# DCM stays one.
+EK3_IMU_MASK 3
+# The second IMU's accelerometer calibration, which the ground station
+# accepts with the first one's (see INS_ACCOFFS_* in defaults.parm).
+INS_ACC2OFFS_X 0.001
+INS_ACC2OFFS_Y 0.001
+INS_ACC2OFFS_Z 0.001

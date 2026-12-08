@@ -1,0 +1,45 @@
+{
+  "nodes": {
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1767313136,
+        "narHash": "sha256-16KkgfdYqjaeRGBaYsNrhPRRENs0qzkQVUooNHtoy2w=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "ac62194c3917d5f474c1a844b6fd6da2db95077d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-25.05",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "nixpkgs": "nixpkgs",
+        "rvfplib": "rvfplib"
+      }
+    },
+    "rvfplib": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1622028496,
+        "narHash": "sha256-XDpPqdK567FBnPnv13BquRkl7Rub08XqoXKbp77WU4k=",
+        "owner": "pulp-platform",
+        "repo": "RVfplib",
+        "rev": "9de634e25a7130f1d08a2434100aabd12581841b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "pulp-platform",
+        "repo": "RVfplib",
+        "rev": "9de634e25a7130f1d08a2434100aabd12581841b",
+        "type": "github"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}

@@ -1,0 +1,25 @@
+diff --git a/baremetal/src/platform/bao1x.rs b/baremetal/src/platform/bao1x.rs
+index c5e7f72db..02a3f2025 100644
+--- a/baremetal/src/platform/bao1x.rs
++++ b/baremetal/src/platform/bao1x.rs
+@@ -9,6 +9,7 @@ pub mod bitmaps;
+ #[cfg(feature = "dabao-selftest")]
+ pub mod dabao_selftest;
+ pub mod debug;
++pub mod fcbench;
+ #[cfg(feature = "factory-utils")]
+ pub mod factory_utils;
+ pub mod irq;
+diff --git a/baremetal/src/repl.rs b/baremetal/src/repl.rs
+index 7d2cefe01..ae1766c58 100644
+--- a/baremetal/src/repl.rs
++++ b/baremetal/src/repl.rs
+@@ -1351,6 +1351,8 @@ impl Repl {
+                     crate::usb::flush();
+                 }
+             }
++            #[cfg(feature = "bao1x")]
++            "fcbench" => crate::platform::fcbench::command(&args),
+             "echo" => {
+                 for word in args {
+                     crate::print!("{} ", word);

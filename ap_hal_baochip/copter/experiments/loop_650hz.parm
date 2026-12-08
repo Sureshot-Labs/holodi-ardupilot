@@ -1,0 +1,2 @@
+# Main loop at 650 Hz instead of 400 Hz (research/cpu-optimisations.md, section 10).
+SCHED_LOOP_RATE 650

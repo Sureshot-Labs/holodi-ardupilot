@@ -1,0 +1,3 @@
+# For a `-fastrate` case: the rate thread stays at the gyro rate whatever
+# the load (FSTRATE_ENABLE 3), instead of lowering its rate by itself.
+FSTRATE_ENABLE 3

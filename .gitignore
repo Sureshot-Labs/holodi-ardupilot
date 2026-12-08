@@ -1,0 +1,10 @@
+third_party/
+build/
+result
+dabao/build/
+dabao/out/
+experiments/*/build/
+harness/build/
+__pycache__/
+.ruff_cache/
+.direnv/

@@ -1,0 +1,36 @@
+# Parameter defaults of the whole-vehicle test, embedded into the image the
+# way ArduPilot's apj_tool.py embeds a board's defaults.parm (AP_Param's
+# param_defaults_data). Everything not listed is Copter-4.7.2's default.
+#
+# Frame: a fresh Copter has no frame class and refuses to start its motors.
+FRAME_CLASS 1
+FRAME_TYPE 1
+# DShot600: the only kind of motor output AP_HAL_Baochip's RCOutput has.
+MOT_PWM_TYPE 6
+# Per-task timing in AP_Scheduler (what @SYS/tasks.txt switches on).
+SCHED_OPTIONS 1
+# The simulated receiver answers no configuration messages.
+GPS_AUTO_CONFIG 0
+# The age of a fix when it arrives: what the simulated receiver sends
+# (SimWorld.cpp) and what the u-blox driver assumes anyway for a receiver it
+# cannot identify. Set here because EKF3 sizes its sample buffer when it first
+# starts, with the lag AP_GPS reports at that moment: before a receiver is
+# detected that is 100 ms, and a fix can then never be dated back further.
+GPS1_DELAY_MS 220
+# The result of an accelerometer and a compass calibration. The simulated
+# ground station tells the vehicle to accept it (see SimGCS.cpp).
+INS_ACCOFFS_X 0.001
+INS_ACCOFFS_Y 0.001
+INS_ACCOFFS_Z 0.001
+COMPASS_OFS_X 1
+COMPASS_OFS_Y 1
+COMPASS_OFS_Z 1
+# serial1 exists only so that a case can turn on a second telemetry link
+# (SimPorts.cpp); left without a protocol it carries nothing, as before it
+# existed.
+SERIAL1_PROTOCOL -1
+# One EKF3 core, on the one IMU. ArduPilot's default mask (3) asks for a core
+# on each of two IMUs; the simulated board has a second IMU only when a case
+# sets the mask to 3 (SimSensors.cpp, experiments/stress_imu2.parm). With one
+# IMU both masks give the same single core.
+EK3_IMU_MASK 1

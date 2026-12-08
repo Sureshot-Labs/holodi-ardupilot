@@ -1,0 +1,2 @@
+# Magnetic heading fusion at all times: no 3-axis fusion, no magnetic field states.
+EK3_MAG_CAL 2

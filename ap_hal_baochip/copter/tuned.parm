@@ -1,0 +1,12 @@
+# Parameters of the `copter-tuned` case, on top of defaults.parm: what
+# research/ahrs-cost.md found to lower the cost of Copter::read_AHRS on a
+# processor without FPU. Each one gives something up; the research note says
+# what.
+#
+# Magnetic heading fusion at all times instead of 3-axis magnetometer fusion
+# in flight: EKF3 keeps no magnetic field states (16 states in place of 22)
+# and the 3-axis fusion step, the longest single piece of the filter, never
+# runs. ArduPilot's default for Rover, and its recommendation where the
+# magnetic field varies. The filter no longer learns compass offsets in
+# flight and notices a miscalibrated compass later.
+EK3_MAG_CAL 2

@@ -1,0 +1,5 @@
+# Stress test, item 3: Copter's default log selection (180222) plus attitude
+# and IMU at the main loop's rate (ATTITUDE_FAST bit 0, IMU_FAST bit 18):
+# what a user sets for tuning. The block backend writes to the discarding
+# flash model (SimLoggerFlash.cpp).
+LOG_BITMASK 442367

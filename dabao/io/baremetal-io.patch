@@ -1,0 +1,61 @@
+diff --git a/baremetal/src/platform/bao1x/bao1x.rs b/baremetal/src/platform/bao1x/bao1x.rs
+index 5da9b4beb..35347230d 100644
+--- a/baremetal/src/platform/bao1x/bao1x.rs
++++ b/baremetal/src/platform/bao1x/bao1x.rs
+@@ -9,6 +9,9 @@ use crate::platform::{
+     irq::{enable_irq, irq_setup},
+ };
+ 
++#[path = "iobench.rs"]
++pub mod iobench;
++
+ #[global_allocator]
+ static ALLOCATOR: linked_list_allocator::LockedHeap = linked_list_allocator::LockedHeap::empty();
+ 
+@@ -83,6 +86,7 @@ pub fn early_init() {
+             true,
+         )
+     };
++    iobench::set_perclk(perclk);
+     // setup heap alloc
+     setup_alloc();
+ 
+@@ -186,7 +190,9 @@ mod panic_handler {
+     #[panic_handler]
+     fn handle_panic(_arg: &PanicInfo) -> ! {
+         crate::println!("{}", _arg);
+-        loop {}
++        // An unattended board must not stay dead: send the message if the
++        // console can take it, then reset the system, which ends in boot1.
++        crate::platform::fcbench::panic_exit()
+     }
+ }
+ 
+diff --git a/baremetal/src/platform/bao1x/irq.rs b/baremetal/src/platform/bao1x/irq.rs
+index 4ef9575b2..0c75f4b10 100644
+--- a/baremetal/src/platform/bao1x/irq.rs
++++ b/baremetal/src/platform/bao1x/irq.rs
+@@ -160,6 +160,7 @@ pub extern "C" fn trap_handler(
+     _a6: usize,
+     _a7: usize,
+ ) -> ! {
++    let entry_value = crate::platform::iobench::irq_entry();
+     let cause: mcause::Mcause = mcause::read();
+     // crate::println!("cause {:x}", cause.bits());
+     // 2 is illegal instruction
+@@ -185,7 +186,14 @@ pub extern "C" fn trap_handler(
+         // external machine interrupt
+         // external interrupt. find out which ones triggered it, and clear the source.
+         let irqs_pending = mip::read();
+-        if (irqs_pending & (1 << utra::timer0::TIMER0_IRQ)) != 0 {
++        // the watchdog's first expiry: does not return
++        crate::platform::fcbench::halio::on_external_interrupt(irqs_pending);
++        crate::platform::iobench::note_pending(irqs_pending as u32);
++        if (irqs_pending & (1 << utra::timer0::TIMER0_IRQ)) != 0
++            && crate::platform::iobench::timer_irq(entry_value)
++        {
++            // a latency test of iobench took it
++        } else if (irqs_pending & (1 << utra::timer0::TIMER0_IRQ)) != 0 {
+             let ms = bao1x_api::SYSTEM_TICK_INTERVAL_MS;
+             let mut timer0 = CSR::new(utra::timer0::HW_TIMER0_BASE as *mut u32);
+             timer0.wfo(utra::timer0::EV_PENDING_ZERO, 1);

@@ -1,0 +1,19 @@
+# Lower telemetry and logging rates (research/cpu-optimisations.md).
+# serial0: the ground station's request for every stream at 4 Hz is ignored
+# (MAVx_OPTIONS bit 2, NOSTREAMOVERRIDE). Attitude and position stay at 4 Hz
+# (the report compares them with the true flight), the rest go to 1 Hz.
+MAV1_OPTIONS 4
+MAV1_RAW_SENS 1
+MAV1_EXT_STAT 1
+MAV1_RC_CHAN 1
+MAV1_RAW_CTRL 1
+MAV1_POSITION 4
+MAV1_EXTRA1 4
+MAV1_EXTRA2 1
+MAV1_EXTRA3 1
+# Log selection: Copter's default (180222) without ATTITUDE_MED (2), PM (8),
+# CTUN (16), NTUN (32), RCIN (64), IMU (128) and RCOUT (1024); GPS, commands,
+# battery, compass, events and the EKF's messages stay.
+LOG_BITMASK 178948
+# EKF3 logs only its status message (XKF4), not states and innovations.
+EK3_LOG_LEVEL 1

@@ -1,0 +1,14 @@
+# Parameters of the `-fastrate` cases, on top of the case's other defaults:
+# Copter's rate thread (ArduCopter/rate_thread.cpp) takes the rate controller
+# and the motor output out of the main loop and runs them once per gyro
+# sample.
+#
+# 1: the thread starts at the gyro rate divided by FSTRATE_DIV and lowers its
+# rate by itself (every second sample, every third, ...) while it falls
+# behind or the main loop slows down; it raises it again when both recover.
+# 2 fixes the rate at FSTRATE_DIV while armed, 3 always.
+FSTRATE_ENABLE 1
+# Every gyro sample: the simulated IMU's 1 kHz (SimSensors.cpp). ArduPilot
+# limits the divisor to gyro rate / main loop rate, here 1000 / 400 = 3
+# after rounding.
+FSTRATE_DIV 1

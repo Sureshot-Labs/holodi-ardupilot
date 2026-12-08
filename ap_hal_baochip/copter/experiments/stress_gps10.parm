@@ -1,0 +1,3 @@
+# Stress test, item 5: a 10 Hz GPS. The simulated receiver sends a fix every
+# GPS1_RATE_MS (SimWorld.cpp), as a receiver configured to this rate would.
+GPS1_RATE_MS 100

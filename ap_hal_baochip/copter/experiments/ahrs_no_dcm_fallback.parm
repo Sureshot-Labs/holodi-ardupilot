@@ -1,0 +1,2 @@
+# No fallback to DCM for either vehicle class.
+AHRS_OPTIONS 3

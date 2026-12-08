@@ -1,0 +1,4 @@
+# For a `-fastrate` case: the rate thread fixed at every second gyro sample,
+# 500 Hz.
+FSTRATE_ENABLE 3
+FSTRATE_DIV 2
